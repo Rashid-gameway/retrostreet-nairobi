@@ -88,12 +88,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "RETROSTREET | Nairobi Streetwear" },
       { name: "description", content: "Retro football jerseys, jackets and streetwear in Nairobi." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "RetroStreet" },
       { property: "og:title", content: "RETROSTREET | Nairobi Streetwear" },
       { property: "og:description", content: "Retro football jerseys, jackets and streetwear in Nairobi." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
