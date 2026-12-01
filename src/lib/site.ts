@@ -2,8 +2,8 @@
 export const SITE = {
   name: "RETROSTREET",
   city: "Nairobi, Kenya",
-  // TODO: replace with the real WhatsApp number (international format, digits only)
-  whatsapp: "254700000000",
+  // International format, digits only (0717 303193 -> 254717303193)
+  whatsapp: "254717303193",
   email: "hello@retrostreet.co.ke",
 };
 
