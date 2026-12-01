@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Products live in src/lib/products.ts; category pages and Shop read from it. Why: one place to add stock.
+- Shop contact settings (WhatsApp number, city) live in src/lib/site.ts. Why: change once, applies site-wide.
+- Cart is in-memory React context (src/lib/cart.tsx) until checkout is built. Why: no backend yet.
+- Brand colours are tokens brand/ink/snow/whatsapp in src/styles.css. Why: semantic tokens only.

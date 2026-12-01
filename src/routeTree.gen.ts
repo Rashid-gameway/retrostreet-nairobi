@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CapsRouteImport } from './routes/caps'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GymWearRouteImport } from './routes/gym-wear'
+import { Route as JacketsRouteImport } from './routes/jackets'
+import { Route as JerseysRouteImport } from './routes/jerseys'
+import { Route as ShoesRouteImport } from './routes/shoes'
+import { Route as ShopRouteImport } from './routes/shop'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapsRoute = CapsRouteImport.update({
+  id: '/caps',
+  path: '/caps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GymWearRoute = GymWearRouteImport.update({
+  id: '/gym-wear',
+  path: '/gym-wear',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JacketsRoute = JacketsRouteImport.update({
+  id: '/jackets',
+  path: '/jackets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JerseysRoute = JerseysRouteImport.update({
+  id: '/jerseys',
+  path: '/jerseys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShoesRoute = ShoesRouteImport.update({
+  id: '/shoes',
+  path: '/shoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/caps': typeof CapsRoute
+  '/contact': typeof ContactRoute
+  '/gym-wear': typeof GymWearRoute
+  '/jackets': typeof JacketsRoute
+  '/jerseys': typeof JerseysRoute
+  '/shoes': typeof ShoesRoute
+  '/shop': typeof ShopRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/caps': typeof CapsRoute
+  '/contact': typeof ContactRoute
+  '/gym-wear': typeof GymWearRoute
+  '/jackets': typeof JacketsRoute
+  '/jerseys': typeof JerseysRoute
+  '/shoes': typeof ShoesRoute
+  '/shop': typeof ShopRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/caps': typeof CapsRoute
+  '/contact': typeof ContactRoute
+  '/gym-wear': typeof GymWearRoute
+  '/jackets': typeof JacketsRoute
+  '/jerseys': typeof JerseysRoute
+  '/shoes': typeof ShoesRoute
+  '/shop': typeof ShopRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/caps'
+    | '/contact'
+    | '/gym-wear'
+    | '/jackets'
+    | '/jerseys'
+    | '/shoes'
+    | '/shop'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/caps'
+    | '/contact'
+    | '/gym-wear'
+    | '/jackets'
+    | '/jerseys'
+    | '/shoes'
+    | '/shop'
+  id:
+    | '__root__'
+    | '/'
+    | '/caps'
+    | '/contact'
+    | '/gym-wear'
+    | '/jackets'
+    | '/jerseys'
+    | '/shoes'
+    | '/shop'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CapsRoute: typeof CapsRoute
+  ContactRoute: typeof ContactRoute
+  GymWearRoute: typeof GymWearRoute
+  JacketsRoute: typeof JacketsRoute
+  JerseysRoute: typeof JerseysRoute
+  ShoesRoute: typeof ShoesRoute
+  ShopRoute: typeof ShopRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/caps': {
+      id: '/caps'
+      path: '/caps'
+      fullPath: '/caps'
+      preLoaderRoute: typeof CapsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gym-wear': {
+      id: '/gym-wear'
+      path: '/gym-wear'
+      fullPath: '/gym-wear'
+      preLoaderRoute: typeof GymWearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jackets': {
+      id: '/jackets'
+      path: '/jackets'
+      fullPath: '/jackets'
+      preLoaderRoute: typeof JacketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jerseys': {
+      id: '/jerseys'
+      path: '/jerseys'
+      fullPath: '/jerseys'
+      preLoaderRoute: typeof JerseysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shoes': {
+      id: '/shoes'
+      path: '/shoes'
+      fullPath: '/shoes'
+      preLoaderRoute: typeof ShoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CapsRoute: CapsRoute,
+  ContactRoute: ContactRoute,
+  GymWearRoute: GymWearRoute,
+  JacketsRoute: JacketsRoute,
+  JerseysRoute: JerseysRoute,
+  ShoesRoute: ShoesRoute,
+  ShopRoute: ShopRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
