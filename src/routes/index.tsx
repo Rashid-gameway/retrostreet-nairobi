@@ -3,10 +3,10 @@ import heroVideo from "@/assets/retrostreet_hero.mp4.asset.json";
 import logo from "@/assets/retrostreet_logo.png.asset.json";
 import { PRODUCTS } from "@/lib/products";
 import { ProductGrid } from "@/components/site/ProductCard";
-import jerseyImg from "@/assets/jersey-red-black.jpg";
-import jacketImg from "@/assets/jacket-track.jpg";
-import shoesImg from "@/assets/shoes-white.jpg";
-import capImg from "@/assets/cap-black.jpg";
+import jerseyImg from "@/assets/cat-jerseys.jpg.asset.json";
+import jacketImg from "@/assets/cat-jackets.jpg.asset.json";
+import shoesImg from "@/assets/cat-shoes.jpg.asset.json";
+import capImg from "@/assets/cat-caps.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,10 +23,10 @@ export const Route = createFileRoute("/")({
 });
 
 const CATS = [
-  { to: "/jerseys", label: "Jerseys", img: jerseyImg },
-  { to: "/jackets", label: "Jackets", img: jacketImg },
-  { to: "/shoes", label: "Shoes", img: shoesImg },
-  { to: "/caps", label: "Caps", img: capImg },
+  { to: "/jerseys", label: "Jerseys", img: jerseyImg.url },
+  { to: "/jackets", label: "Jackets", img: jacketImg.url },
+  { to: "/shoes", label: "Shoes", img: shoesImg.url },
+  { to: "/caps", label: "Caps", img: capImg.url },
 ] as const;
 
 function Index() {
