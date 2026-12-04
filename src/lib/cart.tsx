@@ -1,17 +1,35 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import type { Product } from "./products";
+import { formatKsh } from "./site";
 
-type CartCtx = { items: Product[]; add: (p: Product) => void };
-const Ctx = createContext<CartCtx>({ items: [], add: () => {} });
+type CartCtx = {
+  items: Product[];
+  add: (p: Product) => void;
+  remove: (index: number) => void;
+  open: boolean;
+  setOpen: (o: boolean) => void;
+};
+const Ctx = createContext<CartCtx>({ items: [], add: () => {}, remove: () => {}, open: false, setOpen: () => {} });
+
+export function cartTotal(items: Product[]) {
+  return items.reduce((t, p) => t + p.price, 0);
+}
+
+export function cartOrderMessage(items: Product[]) {
+  const lines = items.map((p, i) => `${i + 1}. ${p.name} - ${formatKsh(p.price)}`);
+  return `Hi RetroStreet, I'd like to order:\n${lines.join("\n")}\nTotal: ${formatKsh(cartTotal(items))}`;
+}
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Product[]>([]);
+  const [open, setOpen] = useState(false);
   const add = (p: Product) => {
     setItems((s) => [...s, p]);
-    toast.success(`${p.name} added to cart`);
+    toast(`✅ Added to Cart - ${p.name}`);
   };
-  return <Ctx.Provider value={{ items, add }}>{children}</Ctx.Provider>;
+  const remove = (index: number) => setItems((s) => s.filter((_, i) => i !== index));
+  return <Ctx.Provider value={{ items, add, remove, open, setOpen }}>{children}</Ctx.Provider>;
 }
 
 export const useCart = () => useContext(Ctx);

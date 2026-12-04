@@ -17,6 +17,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Toaster } from "@/components/ui/sonner";
+import { CartSheet } from "@/components/site/CartSheet";
 
 function NotFoundComponent() {
   return (
@@ -139,7 +140,8 @@ function RootComponent() {
           <Footer />
         </div>
         <WhatsAppButton />
-        <Toaster />
+        <CartSheet />
+        <Toaster position="top-center" />
       </CartProvider>
     </QueryClientProvider>
   );

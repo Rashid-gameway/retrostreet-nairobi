@@ -32,5 +32,6 @@ use the editor.
 ## Project rules
 - Products live in src/lib/products.ts; category pages and Shop read from it. Why: one place to add stock.
 - Shop contact settings (WhatsApp number, city) live in src/lib/site.ts. Why: change once, applies site-wide.
-- Cart is in-memory React context (src/lib/cart.tsx) until checkout is built. Why: no backend yet.
+- Cart is in-memory React context (src/lib/cart.tsx); checkout sends the basket as a WhatsApp message. Why: no backend, orders happen on WhatsApp.
+- Product grids carry data-product-grid; the floating WhatsApp button hides while one is on screen. Why: it must never cover a product card.
 - Brand colours are tokens brand/ink/snow/whatsapp in src/styles.css. Why: semantic tokens only.

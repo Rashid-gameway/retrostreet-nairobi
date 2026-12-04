@@ -30,7 +30,7 @@ const CATS = [
 ] as const;
 
 function Index() {
-  const featured = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+  const featured = PRODUCTS.filter((p) => p.featured).slice(0, 6);
   return (
     <>
       <section className="relative flex h-svh min-h-[600px] items-center justify-center overflow-hidden bg-ink text-snow">
@@ -64,6 +64,7 @@ function Index() {
           <h2 className="font-display text-4xl uppercase md:text-5xl">Featured <span className="text-brand">Drops</span></h2>
           <Link to="/shop" className="font-bold uppercase tracking-widest underline underline-offset-4 hover:text-brand">View all</Link>
         </div>
+        <p className="mt-2 text-sm text-muted-foreground">Tap ADD TO CART to add to your basket, then Checkout on WhatsApp to order</p>
         <div className="mt-8"><ProductGrid products={featured} /></div>
       </section>
 
