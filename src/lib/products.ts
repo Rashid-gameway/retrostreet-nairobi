@@ -1,6 +1,3 @@
-import jacket from "@/assets/jacket-track.jpg";
-import cap from "@/assets/cap-black.jpg";
-import shoes from "@/assets/shoes-white.jpg";
 import gym from "@/assets/gym-set.jpg";
 import socks from "@/assets/socks-striped.jpg";
 import drop1 from "@/assets/drop-1.jpg";
@@ -9,6 +6,12 @@ import drop3 from "@/assets/drop-3.jpg";
 import drop4 from "@/assets/drop-4.jpg";
 import drop5 from "@/assets/drop-5.jpg";
 import drop6 from "@/assets/drop-6.jpg";
+import retroJackets from "@/assets/retro-jackets.jpg.asset.json";
+import retroCaps from "@/assets/retro-caps.jpg.asset.json";
+import retroFittedCaps from "@/assets/retro-fitted-caps.jpg.asset.json";
+import nikeZoomRunners from "@/assets/nike-zoom-runners.jpg.asset.json";
+import nikeAirMax90 from "@/assets/nike-air-max-90.jpg.asset.json";
+import adidasSambaOgMaroon from "@/assets/adidas-samba-og-maroon.jpg.asset.json";
 
 export const CATEGORIES = [
   { id: "jerseys", label: "Jerseys" },
@@ -39,9 +42,12 @@ export const PRODUCTS: Product[] = [
   { id: "quality-jersey-3", name: "Quality Jersey", price: 3000, category: "jerseys", image: drop4, featured: true, badge: "RETRO" },
   { id: "quality-jersey-4", name: "Quality Jersey", price: 3000, category: "jerseys", image: drop5, featured: true, badge: "RETRO" },
   { id: "quality-jersey-5", name: "Quality Jersey", price: 3000, category: "jerseys", image: drop6, featured: true, badge: "RETRO" },
-  { id: "windbreaker-90", name: "'90s Windbreaker Track Jacket", price: 5500, category: "jackets", image: jacket },
-  { id: "street-snapback", name: "Street Snapback Cap", price: 1500, category: "caps", image: cap },
-  { id: "court-low", name: "Court Low Retro Sneakers", price: 6500, category: "shoes", image: shoes },
+  { id: "retro-jackets-collection", name: "RETRO JACKETS COLLECTION", price: 5500, category: "jackets", image: retroJackets.url, featured: true, badge: "RETRO" },
+  { id: "retro-caps-collection", name: "RETRO CAPS COLLECTION", price: 2000, category: "caps", image: retroCaps.url, featured: true, badge: "RETRO" },
+  { id: "retro-fitted-caps-collection", name: "RETRO FITTED CAPS COLLECTION", price: 2500, category: "caps", image: retroFittedCaps.url, featured: true, badge: "RETRO" },
+  { id: "nike-zoom-runners", name: "NIKE ZOOM RUNNERS", price: 3500, category: "shoes", image: nikeZoomRunners.url, featured: true, badge: "NEW SEASON" },
+  { id: "nike-air-max-90", name: "NIKE AIR MAX 90", price: 6000, category: "shoes", image: nikeAirMax90.url, featured: true, badge: "BEST SELLER" },
+  { id: "adidas-samba-og-maroon", name: "ADIDAS SAMBA OG MAROON", price: 5500, category: "shoes", image: adidasSambaOgMaroon.url, featured: true, badge: "BEST SELLER" },
   { id: "pro-gym-set", name: "Pro Compression Gym Set", price: 2800, category: "gym-wear", image: gym },
   { id: "stripe-socks-3", name: "Retro Stripe Socks (3 Pack)", price: 900, category: "socks", image: socks },
 ];

@@ -30,7 +30,7 @@ const CATS = [
 ] as const;
 
 function Index() {
-  const featured = PRODUCTS.filter((p) => p.featured).slice(0, 6);
+  const featured = PRODUCTS.filter((p) => p.featured);
   return (
     <>
       <section className="relative flex h-svh min-h-[600px] items-center justify-center overflow-hidden bg-ink text-snow">
