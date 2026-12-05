@@ -31,7 +31,7 @@ describe("Category filter", () => {
     expect(jerseys[6]?.name).toBe("INTER MILAN ADRIANO 10 RETRO JERSEY");
   });
 
-  it("keeps the new products at the end of the featured grid", () => {
+  it("puts the Adriano jersey last among jerseys, then the other new drops", () => {
     const featured = PRODUCTS.filter((p) => p.featured).map((p) => p.name);
     expect(featured.slice(0, 6)).toEqual([
       "New Season Jerseys",
@@ -42,13 +42,13 @@ describe("Category filter", () => {
       "Quality Jersey",
     ]);
     expect(featured.slice(6)).toEqual([
+      "INTER MILAN ADRIANO 10 RETRO JERSEY",
       "RETRO JACKETS COLLECTION",
       "RETRO CAPS COLLECTION",
       "RETRO FITTED CAPS COLLECTION",
       "NIKE ZOOM RUNNERS",
       "NIKE AIR MAX 90",
       "ADIDAS SAMBA OG MAROON",
-      "INTER MILAN ADRIANO 10 RETRO JERSEY",
     ]);
   });
 });
@@ -66,7 +66,7 @@ describe("New product details", () => {
   });
 
   it("gives every new product its own photo", () => {
-    const images = PRODUCTS.slice(6, 12).map((p) => p.image);
+    const images = PRODUCTS.slice(7, 13).map((p) => p.image);
     expect(new Set(images).size).toBe(6);
     expect(images.every((i) => i.startsWith("/__l5e/assets-v1/"))).toBe(true);
   });
@@ -92,6 +92,13 @@ describe("Inter Milan Adriano 10 jersey", () => {
       category: "jerseys",
     });
     expect(adriano?.badge).toBeUndefined();
+  });
+
+  it("sits immediately after the last jersey and immediately before Jackets", () => {
+    const names = PRODUCTS.map((p) => p.id);
+    expect(names[6]).toBe("inter-milan-adriano-10");
+    expect(names[5]).toBe("quality-jersey-5");
+    expect(names[7]).toBe("retro-jackets-collection");
   });
 
   it("sends the owner's exact WhatsApp message", () => {
