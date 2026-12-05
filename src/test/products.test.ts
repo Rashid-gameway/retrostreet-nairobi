@@ -69,3 +69,11 @@ describe("New product details", () => {
     expect(images.every((i) => i.startsWith("/__l5e/assets-v1/"))).toBe(true);
   });
 });
+
+// Nothing existing may change: every product on the site still sends the
+// standard ORDER ON WHATSAPP wording until the owner gives one its own text.
+describe("Existing order wording", () => {
+  it("leaves every current product on the standard WhatsApp message", () => {
+    expect(PRODUCTS.filter((p) => p.orderMessage !== undefined).map((p) => p.id)).toEqual([]);
+  });
+});
