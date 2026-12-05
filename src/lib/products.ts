@@ -12,6 +12,7 @@ import retroFittedCaps from "@/assets/retro-fitted-caps.jpg.asset.json";
 import nikeZoomRunners from "@/assets/nike-zoom-runners.jpg.asset.json";
 import nikeAirMax90 from "@/assets/nike-air-max-90.jpg.asset.json";
 import adidasSambaOgMaroon from "@/assets/adidas-samba-og-maroon.jpg.asset.json";
+import interAdriano10 from "@/assets/inter-adriano-10.jpg.asset.json";
 
 export const CATEGORIES = [
   { id: "jerseys", label: "Jerseys" },
@@ -53,6 +54,15 @@ export const PRODUCTS: Product[] = [
   { id: "adidas-samba-og-maroon", name: "ADIDAS SAMBA OG MAROON", price: 5500, category: "shoes", image: adidasSambaOgMaroon.url, featured: true, badge: "BEST SELLER" },
   { id: "pro-gym-set", name: "Pro Compression Gym Set", price: 2800, category: "gym-wear", image: gym },
   { id: "stripe-socks-3", name: "Retro Stripe Socks (3 Pack)", price: 900, category: "socks", image: socks },
+  {
+    id: "inter-milan-adriano-10",
+    name: "INTER MILAN ADRIANO 10 RETRO JERSEY",
+    price: 3900,
+    category: "jerseys",
+    image: interAdriano10.url,
+    featured: true,
+    orderMessage: "Hi RetroStreet, I want INTER MILAN ADRIANO 10 RETRO JERSEY - KSH 3,900",
+  },
 ];
 
 export const byCategory = (c: CategoryId) => PRODUCTS.filter((p) => p.category === c);

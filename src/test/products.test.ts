@@ -26,8 +26,9 @@ describe("Category filter", () => {
 
   it("shows only jerseys under Jerseys", () => {
     const jerseys = byCategory("jerseys");
-    expect(jerseys).toHaveLength(6);
+    expect(jerseys).toHaveLength(7);
     expect(jerseys.every((p) => p.category === "jerseys")).toBe(true);
+    expect(jerseys[6]?.name).toBe("INTER MILAN ADRIANO 10 RETRO JERSEY");
   });
 
   it("keeps the new products at the end of the featured grid", () => {
@@ -47,6 +48,7 @@ describe("Category filter", () => {
       "NIKE ZOOM RUNNERS",
       "NIKE AIR MAX 90",
       "ADIDAS SAMBA OG MAROON",
+      "INTER MILAN ADRIANO 10 RETRO JERSEY",
     ]);
   });
 });
@@ -70,10 +72,35 @@ describe("New product details", () => {
   });
 });
 
-// Nothing existing may change: every product on the site still sends the
-// standard ORDER ON WHATSAPP wording until the owner gives one its own text.
-describe("Existing order wording", () => {
-  it("leaves every current product on the standard WhatsApp message", () => {
-    expect(PRODUCTS.filter((p) => p.orderMessage !== undefined).map((p) => p.id)).toEqual([]);
+// The owner fixed the Inter Milan Adriano jersey's WhatsApp wording; every
+// other product keeps the standard one.
+describe("Order wording", () => {
+  it("gives only the Inter Milan Adriano jersey its own WhatsApp message", () => {
+    expect(PRODUCTS.filter((p) => p.orderMessage !== undefined).map((p) => p.id)).toEqual([
+      "inter-milan-adriano-10",
+    ]);
+  });
+});
+
+describe("Inter Milan Adriano 10 jersey", () => {
+  const adriano = PRODUCTS.find((p) => p.id === "inter-milan-adriano-10");
+
+  it("is a jersey priced at KSH 3,900 with no badge", () => {
+    expect(adriano).toMatchObject({
+      name: "INTER MILAN ADRIANO 10 RETRO JERSEY",
+      price: 3900,
+      category: "jerseys",
+    });
+    expect(adriano?.badge).toBeUndefined();
+  });
+
+  it("sends the owner's exact WhatsApp message", () => {
+    expect(adriano?.orderMessage).toBe(
+      "Hi RetroStreet, I want INTER MILAN ADRIANO 10 RETRO JERSEY - KSH 3,900",
+    );
+  });
+
+  it("uses the uploaded photo", () => {
+    expect(adriano?.image.startsWith("/__l5e/assets-v1/")).toBe(true);
   });
 });
