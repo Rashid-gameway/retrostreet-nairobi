@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { VisitShop } from "@/components/site/VisitShop";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Toaster } from "@/components/ui/sonner";
 import { CartSheet } from "@/components/site/CartSheet";
@@ -137,6 +138,7 @@ function RootComponent() {
           <main className="flex-1">
             <Outlet />
           </main>
+          <VisitShop />
           <Footer />
         </div>
         <WhatsAppButton />

@@ -17,4 +17,19 @@ describe("Shop contact settings", () => {
   it("prices in Kenyan shillings", () => {
     expect(formatKsh(4500)).toBe("KSH 4,500");
   });
+
+  it("gives directions to the physical shop", () => {
+    expect(SITE.address).toBe("Suguta Center, Nairobi");
+    expect(SITE.maps).toBe("https://maps.app.goo.gl/iW76urLSUSY4QKEYA?g_st=ic");
+  });
+
+  it("links straight to the Instagram profile", () => {
+    expect(SITE.instagram.handle).toBe("@retrostreet.ke");
+    expect(SITE.instagram.url).toBe("https://instagram.com/retrostreet.ke");
+  });
+
+  it("links straight to the TikTok profile", () => {
+    expect(SITE.tiktok.handle).toBe("@retrostreetke");
+    expect(SITE.tiktok.url).toBe("https://www.tiktok.com/@retrostreetke");
+  });
 });
