@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatKsh, whatsappLink } from "@/lib/site";
-import { useCart } from "@/lib/cart";
+import { productOrderMessage, useCart } from "@/lib/cart";
 
 export function ProductCard({ product }: { product: Product }) {
   const { add, setOpen } = useCart();
@@ -34,7 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
             className={`py-3 text-xs font-bold uppercase tracking-widest text-snow transition-colors md:text-sm ${justAdded ? "bg-brand" : "bg-ink hover:bg-brand"}`}>
             {justAdded ? "View Cart 🛒" : "Add to Cart"}
           </button>
-          <a href={whatsappLink(`Hi RetroStreet, I'd like to order: ${product.name} - ${formatKsh(product.price)}`)} target="_blank" rel="noopener noreferrer"
+          <a href={whatsappLink(productOrderMessage(product))} target="_blank" rel="noopener noreferrer"
             className="border-2 border-whatsapp py-2.5 text-center text-xs font-bold uppercase tracking-widest text-ink transition-colors hover:bg-whatsapp hover:text-snow md:text-sm">
             Order on WhatsApp
           </a>

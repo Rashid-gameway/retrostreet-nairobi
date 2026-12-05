@@ -21,6 +21,12 @@ export function cartOrderMessage(items: Product[]) {
   return `Hi RetroStreet, I'd like to order:\n${lines.join("\n")}\nTotal: ${formatKsh(cartTotal(items))}`;
 }
 
+// The message a single product's ORDER ON WHATSAPP button sends. Products can
+// carry their own wording via orderMessage; otherwise the standard one is used.
+export function productOrderMessage(p: Product) {
+  return p.orderMessage ?? `Hi RetroStreet, I'd like to order: ${p.name} - ${formatKsh(p.price)}`;
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Product[]>([]);
   const [open, setOpen] = useState(false);

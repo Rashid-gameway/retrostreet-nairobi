@@ -32,6 +32,9 @@ export type Product = {
   image: string;
   featured?: boolean;
   badge?: string;
+  // Custom WhatsApp order text for this product's ORDER ON WHATSAPP button.
+  // Left out, the standard "I'd like to order:" wording is used.
+  orderMessage?: string;
 };
 
 // Add new products here. They appear automatically on Shop and their category page.
